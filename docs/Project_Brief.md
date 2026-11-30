@@ -109,7 +109,7 @@ The model will calculate:
 - Monthly equity XIRR and equity multiple after financing.
 - Peak equity, peak debt and the dates on which they occur.
 - Residual land value based on a target profit on cost.
-- Residual land value based on a target equity IRR.
+- Indicative finance-adjusted residual land value using the active finance-cost ratio.
 
 Initial hurdle rates are:
 
@@ -119,20 +119,18 @@ Initial hurdle rates are:
 | Equity IRR | 20.0% |
 | Minimum equity multiple | 1.50x |
 
-The primary residual land valuation will solve for the land price that produces a 20.0% equity IRR. A profit-on-cost residual will be shown as a companion measure. Land acquisition tax, legal costs and finance costs must respond to the solved land value where applicable.
+The primary residual land valuation will estimate the maximum land price consistent with the 20.0% target profit on cost. The workbook will show a residual before finance and an indicative finance-adjusted residual using the active ratio of finance cost to pre-finance development cost. Land transfer tax and legal costs will respond to the residual land price. The finance allowance is not a circular goal-seek solution, so an actual transaction appraisal should re-run debt and interest at the proposed land price.
 
 ### Scenario perimeter
 
-The finished model will contain Upside, Base, Downside and Stress scenarios. At minimum, scenarios will vary:
+The finished model contains Upside, Base, Downside and Stress scenarios. The integrated scenario selector varies:
 
 - Unit selling prices.
-- Construction costs and contingency usage.
-- Planning and construction delays.
-- Monthly sales absorption.
-- Sales incentives.
+- Construction costs.
+- Construction and completion delays.
 - Interest rates.
 
-The scenario system will use deterministic assumptions. Probabilistic simulation will remain outside the first version.
+Sales absorption, incentives and other operating assumptions remain separately editable but are not varied by the four integrated cases in the first version. The scenario system uses deterministic assumptions. Probabilistic simulation remains outside the first version.
 
 ### Explicit exclusions
 
