@@ -240,23 +240,16 @@ An IRR will not be displayed as meaningful unless the cash-flow series contains 
 
 ## 9. Residual land value convention
 
-The model will show two residual values:
+The model will show two profit-on-cost residual values:
 
-1. Land value consistent with a 20.0% target profit on cost.
-2. Land value consistent with a 20.0% target equity IRR.
+1. Residual land value before finance.
+2. Indicative residual land value including a finance-cost allowance.
 
-The primary portfolio output will be the equity-IRR residual. Residual land value means the gross amount available for the land purchase before buyer acquisition costs unless explicitly labelled as net landowner proceeds.
+The primary portfolio output is the indicative finance-adjusted residual at the 20.0% target profit on cost. Residual land value means the gross amount available for the land purchase before transfer tax and legal acquisition costs.
 
-The solved land price must feed through:
+The calculation deducts development costs excluding land, applies transfer tax and legal costs to the residual land price, and uses the active ratio of finance cost to pre-finance development cost as an indicative finance allowance. This is not a circular goal-seek solution: debt capacity, interest and equity returns are not re-solved at every residual land price.
 
-- Transfer tax.
-- Acquisition fees where percentage-based.
-- Project funding requirements.
-- Debt capacity where land is an eligible cost.
-- Interest expense.
-- Project and equity returns.
-
-The residual solution is valid only when the return difference is within the selected tolerance.
+The residual calculation is valid when the reconstructed profit on cost equals the target within the selected tolerance.
 
 ```text
 Absolute modelled return minus target return <= 0.01 percentage points
@@ -359,7 +352,7 @@ The model conventions are now fixed for the first workbook version:
 - Separate unlevered and levered cash flows.
 - One senior equity-first development facility.
 - Global four-case scenario selector.
-- Equity-IRR residual as the primary land valuation.
+- Finance-adjusted profit-on-cost residual as the primary land valuation.
 - Consistent formula, display and audit standards.
 
 Any later deviation must be documented before it is implemented.
